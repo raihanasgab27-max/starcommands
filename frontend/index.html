@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarCommands Cloud Console</title>
+    <meta name="description" content="StarCommands Web Panel - Remote Minecraft Server Console">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-glow"></div>
+            <div class="login-card">
+                <div class="login-logo">
+                    <div class="star-icon">✦</div>
+                    <h1>StarCommands</h1>
+                    <p class="login-subtitle">Cloud Web Console</p>
+                </div>
+                <form id="login-form">
+                    <!-- Username Input -->
+                    <div class="input-group">
+                        <label for="username-input">Username</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <input type="text" id="username-input" placeholder="Masukkan username..." autocomplete="username" required>
+                        </div>
+                    </div>
+                    <!-- Password Input -->
+                    <div class="input-group">
+                        <label for="password-input">Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <input type="password" id="password-input" placeholder="Masukkan password..." autocomplete="current-password" required>
+                        </div>
+                    </div>
+                    <!-- Cat's Name Input -->
+                    <div class="input-group">
+                        <label for="cat-input">Nama Kucing Keamanan 🐈</label>
+                        <div class="input-wrapper">
+                            <span class="input-text-icon">🐈</span>
+                            <input type="text" id="cat-input" placeholder="Nama kucing peliharaan..." autocomplete="off" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-login" id="btn-login">
+                        <span class="btn-text">Masuk</span>
+                        <span class="btn-loader" style="display:none;">
+                            <span class="spinner"></span>
+                        </span>
+                    </button>
+                    <p id="login-error" class="error-text"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSOLE SCREEN -->
+    <div id="console-screen" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="star-icon-sm">✦</div>
+                <h1 class="header-title">StarCommands</h1>
+                <span class="header-badge">CLOUD CONSOLE</span>
+            </div>
+            <div class="header-right">
+                <div class="server-status" id="server-status">
+                    <span class="status-dot offline"></span>
+                    <span class="status-text">Menghubungkan ke BE...</span>
+                </div>
+                <button class="btn-icon btn-danger" id="btn-logout" title="Logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Server Info Panel -->
+            <div class="info-panel" id="info-panel">
+                <div class="info-card">
+                    <div class="info-icon online-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Domain BE</span>
+                        <span class="info-value text-sm" id="info-be-host">server-star.realmhost.fun</span>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon players-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Sesi Aktif</span>
+                        <span class="info-value" id="info-session">Aktif</span>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon cooldown-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Cooldown Jeda</span>
+                        <span class="info-value" id="info-cooldown">3 Detik</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Commands -->
+            <div class="quick-commands">
+                <span class="quick-label">Cepat:</span>
+                <button class="quick-btn" data-cmd="list">list</button>
+                <button class="quick-btn" data-cmd="tps">tps</button>
+                <button class="quick-btn" data-cmd="whitelist list">whitelist list</button>
+                <button class="quick-btn" data-cmd="gamemode creative @a">gm creative</button>
+                <button class="quick-btn" data-cmd="gamemode survival @a">gm survival</button>
+                <button class="quick-btn" data-cmd="time set day">day</button>
+                <button class="quick-btn" data-cmd="time set night">night</button>
+                <button class="quick-btn" data-cmd="weather clear">clear weather</button>
+                <button class="quick-btn" data-cmd="difficulty peaceful">peaceful</button>
+            </div>
+
+            <!-- Console Output -->
+            <div class="console-container">
+                <div class="console-header">
+                    <span class="console-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                        Console
+                    </span>
+                    <button class="btn-sm" id="btn-clear">Bersihkan</button>
+                </div>
+                <div class="console-output" id="console-output">
+                    <div class="console-line system">
+                        <span class="line-prefix">★</span>
+                        <span>Selamat datang di StarCommands Cloud Console.</span>
+                    </div>
+                    <div class="console-line system">
+                        <span class="line-prefix">★</span>
+                        <span>Konsol ini terhubung ke game server melalui BE Proxy. Jeda perintah 3 detik.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Command Input -->
+            <div class="command-input-container">
+                <div class="command-input-wrapper">
+                    <span class="command-prefix" id="input-prefix">❯</span>
+                    <input type="text" id="command-input" placeholder="Ketik perintah Minecraft... (contoh: say Halo Server)" autocomplete="off" spellcheck="false">
+                    <button class="btn-send" id="btn-send" title="Kirim (Enter)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+                <div id="cooldown-overlay" class="cooldown-overlay" style="display: none;">
+                    <span id="cooldown-text">Cooldown: 3.0s</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
